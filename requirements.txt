@@ -1,0 +1,14 @@
+# Office-Script-LLM — Python dependencies
+# Tested on Python 3.10+, Ubuntu 22.04 / 24.04
+
+# ── Core ──────────────────────────────────────────────────────────────────────
+numpy>=1.26.0
+
+# ── Deep learning ─────────────────────────────────────────────────────────────
+# CPU-only: pip install torch --index-url https://download.pytorch.org/whl/cpu
+# GPU (CUDA 12.1): 
+pip install torch --index-url https://download.pytorch.org/whl/cu130
+torch>=2.2.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+tqdm>=4.66.0

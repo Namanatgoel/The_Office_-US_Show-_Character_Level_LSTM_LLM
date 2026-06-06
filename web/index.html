@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Office Script LLM — Terminal Emulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ WINDOW CHROME ═══════════════════════════════════════════════════ -->
+  <div class="os-root">
+
+    <!-- Top bar -->
+    <header class="os-topbar">
+      <div class="os-topbar-inner">
+        <div class="os-logo">
+          <span class="os-logo-icon">📄</span>
+          <div>
+            <h1 class="os-title">Office Script LLM</h1>
+            <p class="os-subtitle">Char-Level LSTM · Embed 128 · Hidden 256 · 3 Layers</p>
+          </div>
+        </div>
+        <!-- Metric pills -->
+        <div class="os-pills">
+          <div class="pill" id="pill-ppl">
+            <span class="pill-label">Val PPL</span>
+            <span class="pill-value" id="val-ppl">—</span>
+          </div>
+          <div class="pill" id="pill-epoch">
+            <span class="pill-label">Best Epoch</span>
+            <span class="pill-value" id="val-epoch">—</span>
+          </div>
+          <div class="pill" id="pill-vocab">
+            <span class="pill-label">Vocab Size</span>
+            <span class="pill-value" id="val-vocab">—</span>
+          </div>
+          <div class="pill pill--target" id="pill-target">
+            <span class="pill-label">Target PPL</span>
+            <span class="pill-value">2.5 – 3.5</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ══ MAIN CONTENT ══════════════════════════════════════════════════ -->
+    <main class="os-main">
+
+      <!-- Left panel: controls -->
+      <aside class="os-sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-heading">TEMPERATURE</div>
+          <p class="sidebar-desc">
+            Controls the randomness of character sampling via logit scaling
+            before softmax.
+          </p>
+
+          <!-- Range slider — step stops at 0.3, 0.7, 1.0 -->
+          <div class="temp-slider-wrap">
+            <input
+              type="range"
+              id="temp-slider"
+              class="temp-slider"
+              min="0"
+              max="2"
+              step="1"
+              value="1"
+            />
+            <div class="temp-labels">
+              <span class="temp-label" data-idx="0">0.3</span>
+              <span class="temp-label" data-idx="1">0.7</span>
+              <span class="temp-label" data-idx="2">1.0</span>
+            </div>
+          </div>
+
+          <!-- Active temperature display -->
+          <div class="temp-display">
+            T = <span id="temp-value">0.7</span>
+          </div>
+
+          <!-- Descriptions -->
+          <div class="temp-desc-box" id="temp-desc">
+            <span class="temp-desc-text" id="desc-text">Loading…</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-heading">ARCHITECTURE</div>
+          <div class="arch-table">
+            <div class="arch-row"><span>Embedding</span><span class="arch-val">128-dim</span></div>
+            <div class="arch-row"><span>LSTM Layers</span><span class="arch-val">3</span></div>
+            <div class="arch-row"><span>Hidden Dim</span><span class="arch-val">256</span></div>
+            <div class="arch-row"><span>Dropout</span><span class="arch-val">0.3</span></div>
+            <div class="arch-row"><span>Seq Length</span><span class="arch-val">100</span></div>
+            <div class="arch-row"><span>Optimizer</span><span class="arch-val">Adam</span></div>
+            <div class="arch-row"><span>Loss</span><span class="arch-val">CE (no PAD)</span></div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-heading">GENERATION</div>
+          <div class="arch-table">
+            <div class="arch-row"><span>Method</span><span class="arch-val">Multinomial</span></div>
+            <div class="arch-row"><span>Seed</span><span class="arch-val">"Michael:"</span></div>
+            <div class="arch-row"><span>Max tokens</span><span class="arch-val">800</span></div>
+            <div class="arch-row"><span>EOS token</span><span class="arch-val">&lt;EOS&gt;</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right panel: terminal -->
+      <section class="os-terminal-panel">
+
+        <!-- Terminal window frame -->
+        <div class="terminal-window">
+          <!-- Window chrome -->
+          <div class="terminal-titlebar">
+            <div class="terminal-dots">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+            </div>
+            <span class="terminal-title">office-llm — bash</span>
+            <div style="width:52px"></div>
+          </div>
+
+          <!-- Terminal body -->
+          <div class="terminal-body" id="terminal-body">
+            <!-- Prompt line -->
+            <div class="term-prompt-line">
+              <span class="prompt">office-llm@dunder-mifflin:~$</span>
+              <span class="prompt-cmd"> python generate.py --temperature <span id="prompt-temp">0.7</span></span>
+            </div>
+            <!-- Status line -->
+            <div class="term-status" id="term-status">
+              <span class="status-spinner" id="status-spinner">⟳</span>
+              <span id="status-text">Loading generations.json …</span>
+            </div>
+            <!-- Generated text -->
+            <pre class="term-output" id="term-output"></pre>
+            <!-- Cursor -->
+            <span class="cursor" id="cursor">█</span>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- ══ FOOTER ════════════════════════════════════════════════════════ -->
+    <footer class="os-footer">
+      <p>
+        Office-Script-LLM · Character-level LSTM · The Office (US) Script Corpus ·
+        PyTorch · Temperature sampling: weighted multinomial over softmax(logits / T)
+      </p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

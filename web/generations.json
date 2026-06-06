@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "best_epoch": 2,
+    "best_val_loss": 1.224728,
+    "best_val_ppl": 3.4032,
+    "target_ppl_range": [
+      2.5,
+      3.5
+    ],
+    "vocab_size": 75,
+    "seed_prompt": "Michael:",
+    "max_new_tokens": 800
+  },
+  "temperatures": {
+    "0.3": {
+      "description": "Low temperature — focused, repetitive, high confidence",
+      "text": "Michael: I think I am going to be a great idea. I am working on the state of the street when you said that I was so thinking about the face in the world with my boss.\nMichael: Well, the door is the condo and she's the bag of the way the point is a salesman. I was just the best best face. I was thinking about it.\nMichael: Well, this is the best part of the company is so breakfast and I can have the world with the point of the best first month of the world. I can't hear you with the problem.\nAndy: That is a second.\nMichael: I don't know what you want to say that you said that I was a pretty good feeling. I think it's a chair and I don't know. I was thinking about it. I'm sorry. I have to say that you have to get to the new baby and I was a tough time to be the same time of the new party.\nMichael: Ok"
+    },
+    "0.7": {
+      "description": "Medium temperature — balanced creativity and coherence",
+      "text": "Michael: That's fantastic.\nDarryl: Oh, hey, say that I was getting married. I would never see you in the date in her look everyone here, there's nothing to tell it.\nMichael: You too.\nDarryl: He's just working down.\nJim: Good. And then the tandas was a white time in the baby in the bus away for me!\nMichael: You know what? It's gonna...\nPam: So you should all talk to the point. Now he's a problem in the first message to you.\nPam: So I'm just a boss.\nMichael: Stop it.\nStanley: Oh, that's better. With you. \nDwight: I want me to do this, Michael. I think the rest of my problem is the baby.\nMichael: Maybe.\nJim: Oh, so that is some party. So, I know what the best state will not have to do this. And then I don't want to find your plan of, I can come in in the house.\nJim: Well, I mean, I can't see that mor"
+    },
+    "1.0": {
+      "description": "High temperature — diverse, creative, higher variance",
+      "text": "Michael: Troins it, but it was just so listening!\nMichael:  Are you looking for a schilk from the manager in the trash down shot?\nStanley: Guys... probably. \nPam: I'm good way to do is... a right? Sad mommy, but I don't want to have clowns so I can enjoy my body.\nPam: OK.\nJim: Seriously?\nAngela:  Yeah, yeah.\nDwight: Guys,? Okay.\nKevin: Come on, I'm just going to think about off about the award used to have a standard's problem. Puops one can watch the same time.\nPam: People better class the point. It is like two stuff I'm staying out his announcement, that keeps that bit of sx. I'm wearing a deal? I have a perton bowl.\nDwight: I don't know... I didn't, I just got to worry to give me either standards on, I uh, sexy.\nJim: Darryl Haspands.\nAndy: No know! Anything how I be unient she stops?\nMichael: P"
+    }
+  },
+  "training_history": {
+    "train_loss": [
+      1.3127112467066318,
+      1.185235925261642,
+      1.1621548842549767
+    ],
+    "val_loss": [
+      1.238288365833499,
+      1.2247280624365697,
+      1.2247392781157769
+    ],
+    "val_perplexity": [
+      3.449703777744071,
+      3.4032404880184504,
+      3.4032786578860788
+    ]
+  }
+}
