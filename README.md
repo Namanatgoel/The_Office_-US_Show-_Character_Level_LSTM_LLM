@@ -9,6 +9,12 @@
   Your browser does not support the video tag.
 </video>
 
+<img width="1852" height="363" alt="verify_tokenizer" src="https://github.com/user-attachments/assets/632f467b-1846-4b3a-ad4c-2059f850696e" />
+
+<img width="1847" height="1018" alt="train(1)" src="https://github.com/user-attachments/assets/bdaaf13d-1a94-49fa-99fb-6a21a0c67d30" />
+
+<img width="1853" height="502" alt="train(2)" src="https://github.com/user-attachments/assets/da43c95f-a782-4508-8367-042a805023a0" />
+
 ## Table of Contents
 
 1. [Executive Summary & Mathematical Setup](#1-executive-summary--mathematical-setup)
