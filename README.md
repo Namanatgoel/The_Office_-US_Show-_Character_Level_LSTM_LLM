@@ -4,6 +4,11 @@
 
 ---
 
+## Output Demo
+<video src="https://github.com/user-attachments/assets/40865721-b3b5-471e-90b0-1e301ea1a867" width="100%" controls>
+  Your browser does not support the video tag.
+</video>
+
 ## Table of Contents
 
 1. [Executive Summary & Mathematical Setup](#1-executive-summary--mathematical-setup)
